@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Võ Nhật Huy</title>
+  <meta name="description" content="Portfolio cá nhân — Võ Nhật Huy | Software Developer" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    :root{
+      --neonA: #00eaff;
+      --neonB: #ff00d4;
+      --panel: rgba(3,8,15,0.55);
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    html,body{height:100%;margin:0;background:#06060a;font-family:Inter, Arial, sans-serif;color:var(--neonA);}
+    /* canvas background */
+    #bgCanvas{position:fixed;inset:0;z-index:0;display:block}
+
+    /* header / nav */
+    header{position:fixed;inset:0 0 auto 0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:linear-gradient(180deg,rgba(0,0,0,0.12),transparent);backdrop-filter:blur(6px);z-index:6;border-bottom:1px solid rgba(0,234,255,0.06)}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--neonA),var(--neonB));box-shadow:0 6px 24px rgba(0,234,255,0.12);display:flex;align-items:center;justify-content:center;font-family:Orbitron;color:#021; font-weight:700}
+    nav a{color:rgba(190,255,255,0.9);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    /* main container */
+    main{position:relative;z-index:2;padding-top:110px;min-height:100vh}
+    .wrap{width:1060px;max-width:92%;margin:0 auto}
+
+    /* hero */
+    .hero{display:flex;gap:28px;align-items:center;justify-content:space-between}
+    .hero .left{max-width:640px}
+    h1{font-family:Orbitron, sans-serif;font-size:40px;margin:0 0 12px 0;color:var(--neonA);letter-spacing:0.5px}
+    h1.typing{border-right:3px solid var(--neonA);padding-right:6px;display:inline-block;white-space:nowrap;overflow:hidden}
+    p.lead{color:rgba(190,255,255,0.9);margin:0 0 18px 0;line-height:1.6}
+
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:8px;border:1px solid var(--neonA);background:transparent;color:var(--neonA);font-weight:700;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--neonA),var(--neonB));color:#041}
+
+    /* profile card */
+    .card{width:320px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid rgba(0,234,255,0.06);box-shadow:0 8px 30px rgba(0,234,255,0.06)}
+    .avatar{width:80px;height:80px;border-radius:12px;background:linear-gradient(135deg,var(--neonB),var(--neonA));display:flex;align-items:center;justify-content:center;font-family:Orbitron;color:#041;font-weight:700}
+    .meta{margin-left:12px}
+    .row{display:flex;align-items:center}
+
+    /* sections */
+    section{margin-top:42px;padding:22px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(0,234,255,0.04);box-shadow:0 6px 30px rgba(0,234,255,0.02)}
+    h2{margin:0 0 12px 0;color:var(--neonA);font-family:Orbitron;font-size:18px}
+
+    /* Skills grid */
+    .skills{display:flex;gap:12px;flex-wrap:wrap}
+    .skill{padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(0,234,255,0.04);min-width:140px}
+    .skill .label{font-weight:700}
+    .skill .level{font-size:12px;color:rgba(190,255,255,0.7)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project{padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(0,234,255,0.04)}
+    .project a{color:var(--neonA);text-decoration:none;font-weight:700}
+    .project p{margin:8px 0 0 0;color:rgba(190,255,255,0.85);font-size:14px}
+
+    /* contact */
+    .contact-form{display:flex;flex-direction:column;gap:8px}
+    .input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    footer{padding:28px 0;text-align:center;color:rgba(190,255,255,0.6)}
+
+    /* HUD */
+    .hud{position:fixed;left:20px;top:84px;z-index:5;display:flex;gap:10px}
+    .panel{padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.35);border:1px solid rgba(0,234,255,0.06);font-size:12px}
+
+    /* small screen */
+    @media (max-width:880px){.hero{flex-direction:column}.projects{grid-template-columns:1fr}.card{width:100%}.wrap{max-width:94%}}
+
+    /* cyberpunk extras */
+    .glitch{position:relative;display:inline-block}
+    .glitch:before,.glitch:after{content:attr(data-text);position:absolute;left:0;top:0;color:var(--neonB);mix-blend-mode:screen;opacity:0.85}
+    .glitch:before{transform:translate(2px,-2px);clip-path:inset(0 0 60% 0);animation:gl1 2.3s infinite}
+    .glitch:after{transform:translate(-2px,2px);clip-path:inset(40% 0 0 0);animation:gl2 3s infinite}
+    @keyframes gl1{0%{clip-path:inset(0 0 60% 0)}10%{clip-path:inset(10% 0 50% 0)}20%{clip-path:inset(0 0 60% 0)}30%{clip-path:inset(60% 0 10% 0)}100%{clip-path:inset(0 0 60% 0)}}
+    @keyframes gl2{0%{clip-path:inset(40% 0 0 0)}15%{clip-path:inset(30% 0 10% 0)}45%{clip-path:inset(0 0 60% 0)}100%{clip-path:inset(40% 0 0 0)}}
+
+    /* animated neon border shift */
+    .color-shift{animation:shift 8s linear infinite}
+    @keyframes shift{0%{--neonA:#00eaff;--neonB:#ff00d4}33%{--neonA:#7cff00;--neonB:#ff0066}66%{--neonA:#ff9a00;--neonB:#00ffd7}100%{--neonA:#00eaff;--neonB:#ff00d4}}
+  </style>
+</head>
+<body>
+  <!-- canvas background rendered by JS -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="brand">
+<div class="avatar">
+  <img src="your-photo.jpg" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
+</div>      <div>
+        <div style="font-weight:700">Võ Nhật Huy</div>
+        <div style="font-size:12px;color:rgba(190,255,255,0.7)">Software Developer — Frontend & AI enthusiast</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <div class="panel">STATUS<br><strong id="status">Online</strong></div>
+    <div class="panel">LANG<br><strong>VN / ENG</strong></div>
+    <div class="panel">UPTIME<br><strong id="uptime">00:00:00</strong></div>
+  </div>
+
+  <main id="home">
+    <div class="wrap">
+      <section class="hero">
+        <div class="left">
+          <h1 id="heroTitle" class="typing">Võ Nhật Huy — Software Developer</h1>
+          <p class="lead">Xin chào — tôi là một lập trình viên đam mê frontend và ứng dụng AI vào trải nghiệm người dùng. Tôi tạo ra sản phẩm thực tế, tối ưu hiệu năng và thích làm việc với giao diện tương tác.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">Xem dự án</a>
+            <a class="btn" href="mailto:yourmail@example.com">Liên hệ</a>
+          </div>
+        </div>
+
+        <aside class="card color-shift">
+          <div style="display:flex;align-items:center">
+            <div class="avatar">VH</div>
+            <div class="meta">
+              <div style="font-weight:700">Võ Nhật Huy</div>
+              <div style="font-size:13px;color:rgba(190,255,255,0.8)">Sinh viên CNTT — PTIT</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;font-size:13px;color:rgba(190,255,255,0.9)">Tôi thích phát triển web hiện đại, UI mượt mà và tích hợp mô-đun AI nhỏ gọn vào ứng dụng.</div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <span class="skill" style="min-width:unset">Email: vonhathuy200977@gmail.com</span>
+            <span class="skill">Github: github.com/nhathuy209</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="section">
+        <h2>Giới Thiệu Bản Thân</h2>
+        <p>Tôi là sinh viên Công nghệ Thông tin tại Học viện PTIT, chuyên phát triển web và ứng dụng tích hợp AI. Tôi có kinh nghiệm với JavaScript/React, Python cho xử lý ảnh và OpenCV. Mục tiêu: trở thành một Fullstack Developer có thể đưa sản phẩm từ ý tưởng tới vận hành.</p>
+      </section>
+
+      <section id="skills" class="section">
+        <h2>Kỹ Năng</h2>
+        <div class="skills">
+          <div class="skill"><div class="label">HTML / CSS</div><div class="level">Advanced</div></div>
+          <div class="skill"><div class="label">JavaScript / TypeScript</div><div class="level">Advanced</div></div>
+          <div class="skill"><div class="label">React</div><div class="level">Intermediate</div></div>
+          <div class="skill"><div class="label">Node.js / Express</div><div class="level">Intermediate</div></div>
+          <div class="skill"><div class="label">Python / OpenCV</div><div class="level">Intermediate</div></div>
+          <div class="skill"><div class="label">Docker / Git</div><div class="level">Basic</div></div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h2>Dự Án Tiêu Biểu</h2>
+        <div class="projects">
+          <div class="project">
+            <div style="font-weight:700"><a href="#">AI Drawing App</a></div>
+            <p>Ứng dụng dùng camera để vẽ trên màn hình, nhận diện bàn tay bằng Mediapipe và xử lý bằng OpenCV. (React + Python)</p>
+            <div style="margin-top:8px;font-size:13px"><a href="#">Github</a> • <a href="#">Demo</a></div>
+          </div>
+
+          <div class="project">
+            <div style="font-weight:700"><a href="#">Todo Web</a></div>
+            <p>Ứng dụng quản lý nhiệm vụ với JWT auth, React frontend và Node.js backend (MERN style).</p>
+            <div style="margin-top:8px;font-size:13px"><a href="#">Github</a> • <a href="#">Demo</a></div>
+          </div>
+
+          <div class="project">
+            <div style="font-weight:700"><a href="#">Mini Game Penalty Chibi</a></div>
+            <p>Game chibi sút penalty trông thật skibidi và nó rất hihihi, animation canvas và logic vật lý đơn giản — dùng JavaScript Canvas / Unity (nếu mở rộng).</p>
+            <div style="margin-top:8px;font-size:13px"><a href="#">Github</a> • <a href="#">Demo</a></div>
+          </div>
+
+          <div class="project">
+            <div style="font-weight:700"><a href="#">Portfolio (this site)</a></div>
+            <p>Trang portfolio tĩnh nhiều hiệu ứng cyberpunk: canvas 3D, HUD, typing, glitch, color-shift. HTML/CSS/JS thuần.</p>
+            <div style="margin-top:8px;font-size:13px"><a href="#">Github</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <p>Nếu bạn muốn hợp tác hoặc tuyển dụng, vui lòng liên hệ:</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <a class="btn" href="mailto:vonhathuy200977@gmail.com">Email</a>
+          <a class="btn" href="https://git.rikkei.edu.vn/it206_vonhathuy_cntt1" target="_blank" rel="noreferrer">Github</a>
+          <a class="btn" href="https://linkedin.com/in/yourname" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </section>
+
+      <footer>
+        © 2025 — Võ Nhật Huy • Built with ❤️ & neon
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    // smooth scroll for nav
+    document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click', e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});});});
+
+    // typing animation
+    function type(el, text, speed=60){ el.textContent=''; let i=0; const t = setInterval(()=>{ el.textContent+=text[i++]||''; if(i>text.length) clearInterval(t); }, speed); }
+    const hero = document.getElementById('heroTitle'); type(hero, 'Võ Nhật Huy — Software Developer', 50);
+
+    // uptime
+    let start = Date.now(); setInterval(()=>{ const s=Math.floor((Date.now()-start)/1000); const h=Math.floor(s/3600).toString().padStart(2,'0'); const m=Math.floor(s%3600/60).toString().padStart(2,'0'); const ss=(s%60).toString().padStart(2,'0'); document.getElementById('uptime').innerText=`${h}:${m}:${ss}`; },1000);
+
+    // canvas background (star tunnel) - optimized
+    const canvas = document.getElementById('bgCanvas'); const ctx = canvas.getContext('2d'); let W,H,stars=[];
+    function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;init();}
+    window.addEventListener('resize',resize);
+    function init(){stars=[]; const count = Math.min(900, Math.floor((W*H)/10000)); for(let i=0;i<count;i++){stars.push({x:(Math.random()*2-1)*W,y:(Math.random()*2-1)*H,z:Math.random()*W,pz:null})}}
+    function render(){ctx.clearRect(0,0,W,H); const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'rgba(0,10,20,0.25)'); g.addColorStop(1,'rgba(0,0,0,0.5)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      for(let s of stars){ s.z-=Math.max(6, W/200); if(s.z<1){s.z=W; s.x=(Math.random()*2-1)*W; s.y=(Math.random()*2-1)*H; s.pz=null} const sx=(s.x/s.z)*(W/2)+W/2; const sy=(s.y/s.z)*(H/2)+H/2; const r=Math.max(0,(W-s.z)/120); if(s.pz){ const px=(s.x/s.pz)*(W/2)+W/2; const py=(s.y/s.pz)*(H/2)+H/2; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(sx,sy); ctx.strokeStyle='rgba(0,234,255,0.08)'; ctx.lineWidth=r; ctx.stroke(); } ctx.beginPath(); ctx.fillStyle='rgba(0,234,255,0.9)'; ctx.arc(sx,sy,r,0,Math.PI*2); ctx.fill(); s.pz=s.z; }
+      requestAnimationFrame(render);
+    }
+    resize(); render();
+
+    // subtle parallax for HUD
+    document.addEventListener('mousemove',e=>{ const cx=innerWidth/2, cy=innerHeight/2; const dx=(e.clientX-cx)/50, dy=(e.clientY-cy)/50; document.querySelectorAll('.hud .panel').forEach((p,i)=>p.style.transform=`translate(${dx*(i+1)}px,${dy*(i+1)}px)`); });
+
+    // add small glitch on title occasionally
+    setInterval(()=>{ hero.classList.add('glitch'); hero.setAttribute('data-text',hero.textContent); setTimeout(()=>hero.classList.remove('glitch'),600); },4200);
+
+    // color-shift panels
+    document.querySelectorAll('.color-shift').forEach(el=>el.style.animation='shift 8s linear infinite');
+
+  </script>
+</body>
+</html>
